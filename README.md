@@ -4,7 +4,7 @@
 
 **Authors:** Jake Cirks, Ryan Kotrba, Xander Beachy
 
-Cookiescope is a Python-based digital forensics toolkit that analyzes browser cookies, Windows event logs, and memory dumps, then combines the results into a structured report. It can also send findings to an Ollama-hosted LLM for an AI-generated forensic write-up.
+Cookiescope is a Python-based digital forensics toolkit that analyzes browser cookies,  then combines the results into a structured report. It can also send findings to an Ollama-hosted LLM for an AI-generated forensic write-up.
 
 ## Features
 
@@ -14,34 +14,32 @@ Cookiescope is a Python-based digital forensics toolkit that analyzes browser co
   - Session/auth cookies missing `Secure`, `HttpOnly`, or `SameSite` protections
   - Unusually long-lived authentication tokens
   - Third-party cookies and suspicious keywords in domains
-- **Log analysis:** parses `.evtx` files (or plaintext logs) and flags suspicious events such as failed logons (4625), account creation (4720), audit log clearing (1102), new processes (4688), and service installs (4697, 7045).
-- **Memory analysis:** runs Volatility 3 (`windows.pslist`) against a memory dump and flags suspicious processes such as `mimikatz.exe`, `cmd.exe`, `powershell.exe`, and `nc.exe`.
+  - Cross browser correlation 
 - **Report builder:** aggregates findings and flags from all modules into a single report.
 - **AI analysis:** sends a forensic prompt to an Ollama server (default model `llama3.3:latest`) to produce a timeline, session analysis, suspicious-domain reasoning, cross-browser correlation, and a final report.
-- **GUI:** a standalone HTML page for loading cookie exports, viewing the report, and generating the AI prompt (see [GUI](#gui)).
+- **GUI:** a standalone interactive page for loading cookie exports, viewing the report, and generating the AI prompt (see [GUI](#gui)).
 
 ## Project Structure
 
 | File | Purpose |
 |---|---|
-| `demo.py` | Entry point. Runs all modules, prints the report, and queries the LLM. |
+| `gui.py` | Entry point. Runs all modules, prints the report, and queries the LLM. |
 | `forensic_tool.py` | `Forensic_tool` class with cookie, log, and memory analysis. |
+| `cookie_extractor.py` | `Extractor` class built to extract cookie data from Chromeium based Browsers. |
 | `report_builder.py` | `ReportBuilder` class that builds the summary and collects flags. |
-| `ollama_client_demo.py` | `Ollamaclientdemo` class: API wrapper with persistent chat history. |
+| `ollama_client.py` | `OllamaClient` class: API wrapper to hanlde LLM queries.  |
 
 
 ## Requirements
 
-The GUI has no requirements beyond a modern web browser.
+The GUI is dependent on the customtkinter python package.
 
 - Python 3.9+
-- [Volatility 3](https://github.com/volatilityfoundation/volatility3), with the `vol` command available on your `PATH`
 - Python packages:
 
 ```bash
 pip install requests python-evtx
 ```
-
 - Access to an Ollama-compatible API endpoint and an API key
 
 ## Setup
@@ -79,15 +77,14 @@ python demo.py
 
 The program will:
 
-1. Analyze cookies, logs, and memory.
+1. Analyze cookies.
 2. Print a forensic report with a summary, flags, and detailed findings per section.
 3. Send a forensic analysis prompt to the LLM and print its response.
 
-Chat history is saved to `history.json`. Use `Ollamaclient.reset()` to clear it or `trim_history()` to keep it small.
 
 ## GUI
 
-`cookiescope.html` is a single self-contained file. It needs no server, install, or internet connection. Open it by double-clicking the file or dragging it into a browser.
+`gui.py` is a python file which creates a window pane with custom objects. customtkinter package is required. 
 
 ## Sources
 
