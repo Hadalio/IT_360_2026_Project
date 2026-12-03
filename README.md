@@ -1,90 +1,132 @@
-# Cookiescope
+# CookieScope
 
-**IT-360 SIEM & Digital Forensics, Instructor: Sean Sanders**
+**IT-360 SIEM & Digital Forensics**
+**Instructor: Sean Sanders**
 
 **Authors:** Jake Cirks, Ryan Kotrba, Xander Beachy
 
-Cookiescope is a Python-based digital forensics toolkit that analyzes browser cookies,  then combines the results into a structured report. It can also send findings to an Ollama-hosted LLM for an AI-generated forensic write-up.
+## Overview
+Cookiescope is a Python-based digital forensics tool designed to acquire, analyze, and correlate browser cookie artifscts from Chromium-based web browsers. The tool automates the collection of cookie evidence, identifies potential suspicious activity, evaluates cookie security configurations, and generates investigative findings through an interactive graphical interface. 
+
+CookieScope also supports AI-assisted forensic reporting through an Ollama compatible LLM, provifing investigtors with structured summaries and investigative leads based on collected evidence. 
+
 
 ## Features
 
-- **Cookie analysis:** parses exported browser cookie JSON (Chrome, Edge, Firefox formats are normalized) and flags:
-  - Known tracking, malicious, and fingerprinting domains
-  - Suspicious TLDs (`.ru`, `.cn`, `.biz`, `.info`, `.top`, `.xyz`)
-  - Session/auth cookies missing `Secure`, `HttpOnly`, or `SameSite` protections
-  - Unusually long-lived authentication tokens
-  - Third-party cookies and suspicious keywords in domains
-  - Cross browser correlation 
-- **Report builder:** aggregates findings and flags from all modules into a single report.
-- **AI analysis:** sends a forensic prompt to an Ollama server (default model `llama3.3:latest`) to produce a timeline, session analysis, suspicious-domain reasoning, cross-browser correlation, and a final report.
-- **GUI:** a standalone interactive page for loading cookie exports, viewing the report, and generating the AI prompt (see [GUI](#gui)).
+**Automated Cookie Acquisition**
+  - Extracts cookies from Google Chrome
+  - Extracts cookies from Microsoft Edge
+  - Decrypts Chromium cookie databases using Windows DPAPI
 
-## Project Structure
+**Cookie Security Analysis**
+  - Identifies insecure authentication and session cookies
+  - Detects missing Secure, HttpOnly, and SameSite protections
+  - Flags suspicious authentication tokens
+  - Identifies long lived session artifacts
 
-| File | Purpose |
-|---|---|
-| `gui.py` | Entry point. Runs all modules, prints the report, and queries the LLM. |
-| `forensic_tool.py` | `Forensic_tool` class with cookie, log, and memory analysis. |
-| `cookie_extractor.py` | `Extractor` class built to extract cookie data from Chromeium based Browsers. |
-| `report_builder.py` | `ReportBuilder` class that builds the summary and collects flags. |
-| `ollama_client.py` | `OllamaClient` class: API wrapper to hanlde LLM queries.  |
+**Threat Detection**
+  - Detects known tracking domains
+  - Identifies known fingerprinting services
+  - Flags suspicious top level domains
+  - Identifies suspicious domain keywords
 
+**Browser Correlation**
+  - Correlates domain observed across multiple browsers
+  - Identifies shared authentication activity
+  - Provides browser specific statistics
 
-## Requirements
+**Timeline Generation**
+  - Builds a chronological timeline from cookie creation timestamps
+  - Assists in reconstruction of browsing activity
 
-The GUI is dependent on the customtkinter python package.
+**AI Assisted Reporting**
+  - Generates forensic reports using Ollama hosted LLMs
+  - Produces executive summaries, findings, timeline, and investigative leads
 
-- Python 3.9+
-- Python packages:
+## Repository Structure
 
-```bash
-pip install requests python-evtx
 ```
-- Access to an Ollama-compatible API endpoint and an API key
-
-## Setup
-
-1. Clone the repository and install dependencies.
-2. Place your evidence files in the project directory:
-   - `cookies.json`: exported browser cookies
-   - `logs.evtx`: Windows event log
-   - `MemoryDump_Lab1.raw`: memory image
-3. Set your API key as an environment variable:
-
-```bash
-# Linux / macOS
-export API_KEY="your-api-key"
-
-# Windows (PowerShell)
-$env:API_KEY="your-api-key"
-```
-
-4. (Optional) Edit the server URL and model in `main.py`:
-
-```python
-client = Ollamaclient(
-    url='http://sushi.it.ilstu.edu:8080',
-    api_key=os.environ.get('API_KEY'),
-    model="llama3.3:latest"
-)
+CookieScope/
+│
+├── src
+│   ├── gui.py
+│   ├── forensic_tool.py
+│   ├── cookie_extractor.py
+│   └── ollama_client.py
+│
+├── docs
+│   ├── CookieScope_presentation.pdf
+│   └── final_report.pdf
+│
+├── requirements.txt
+├── README.md
+└── LICENSE
 ```
 
-## Usage
-
-```bash
-python demo.py
-```
-
-The program will:
-
-1. Analyze cookies.
-2. Print a forensic report with a summary, flags, and detailed findings per section.
-3. Send a forensic analysis prompt to the LLM and print its response.
 
 
-## GUI
+## Install Requirements
 
-`gui.py` is a python file which creates a window pane with custom objects. customtkinter package is required. 
+**Clone Repository**
+
+git clone <repository-url>
+
+cd IT_360_2026_Project
+
+**Install Dependencies**
+
+pip install -r requirments.txt
+
+**Required Packages**
+- customtkinter
+- requests
+- pywin32
+- pycryptodome
+
+## Running CookieScope
+
+Launch the graphical interface:
+
+python src/gui.py
+
+## GUI Workflow
+
+Note: Ensure browsers are closed prior to launcing CookieScope
+1. Launch CookieScope.
+2. Click **Acquire and Analyze Cookies**.
+3. Review findings in the Dashboard, Timeline, Sessions, and Browser Correlation tabs.
+4. Click **Generate Forensic Report** to create an Ai-assisted forensic summary.
+5. Click **Export Report** to save the generated report.
+
+## Analysis Modules
+
+**Dashboard**
+
+Provides a high level overview of:
+- Total cookies analyzed
+- Browser statistics
+- Session activity
+- Correlation counts
+- Overall risk assessment
+
+**Cookie Timeline**
+
+Displays chronological cookie creation events. 
+
+**Sessions**
+
+Identifies:
+- Active sessions
+- Insecure sessions
+- Long lived authentication tokens
+
+**Browser Correlations**
+
+Highlights domains appearing across multiple browsers.
+
+**Forensic Report**
+
+Generates an Ai assisted forensic assessment based on analysis findings. 
 
 ## Sources
 
@@ -92,4 +134,4 @@ The program will:
 
 ## Disclaimer
 
-Built for educational use in IT-360. The tool's detections are heuristic and should not replace professional forensic tooling or analyst judgment.
+CookieScope was built for educational purposes as part of IT-360 SIEM & Digital Forensics. The tool's findings are heuristic and should not replace professional forensic tooling or analyst judgment.
