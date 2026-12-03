@@ -6,7 +6,7 @@
 **Authors:** Jake Cirks, Ryan Kotrba, Xander Beachy
 
 ## Overview
-Cookiescope is a Python-based digital forensics tool designed to acquire, analyze, and correlate browser cookie artifscts from Chromium-based web browsers. The tool automates the collection of cookie evidence, identifies potential suspicious activity, evaluates cookie security configurations, and generates investigative findings through an interactive graphical interface. 
+CookieScope is a Python-based digital forensics tool designed to acquire, analyze, and correlate browser cookie artifscts from Chromium-based web browsers. The tool automates the collection of cookie evidence, identifies potential suspicious activity, evaluates cookie security configurations, and generates investigative findings through an interactive graphical interface. 
 
 CookieScope also supports AI-assisted forensic reporting through an Ollama compatible LLM, provifing investigtors with structured summaries and investigative leads based on collected evidence. 
 
