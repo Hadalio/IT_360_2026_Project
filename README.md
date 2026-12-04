@@ -71,7 +71,7 @@ CookieScope/
 
 git clone <repository-url>
 
-cd IT_360_2026_Project
+cd CookieScope
 
 **Install Dependencies**
 
