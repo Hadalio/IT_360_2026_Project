@@ -1,0 +1,4 @@
+customtkinter
+requests
+pywin32
+pycryptodome
